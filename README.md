@@ -2,7 +2,9 @@
 
 **Correct up to 12 bit errors per 512-byte sector in FPGA logic.** The encoder appends 21 bytes of parity. The decoder returns the payload and an ordered correction result for each sector.
 
-`anl_bch` · Nexys A7-100T hardware validation passed · 100 MHz
+`anl_bch` · **Version 1.0.0** · 29 December 2026
+
+[Product datasheet (PDF)](docs/anl_bch_datasheet.pdf) · [Release notes](CHANGELOG.md)
 
 [Integration and bit order](docs/integration.md) · [Simulation and timing](reports/verification.md) · [Nexys A7 measurements](reports/validation.md)
 
@@ -25,6 +27,6 @@ The correction limit applies to the complete codeword, including parity. Buffer 
 
 The [Questa test inventory](reports/questa.csv) records the checked configurations. The [implementation report](reports/verification.md) distinguishes timing on the standalone cores from timing on the complete Nexys A7 example. The [hardware results](reports/nexys_a7.csv) cover the ten-lane decoder on the Nexys A7-100T.
 
-Commercial deliveries include RTL, verification sources, the independent reference, build scripts and a Nexys A7 example. This repository contains the public documentation and selected results.
+Commercial deliveries include RTL, verification sources, the independent reference, build scripts and a Nexys A7 example. This repository contains the public documentation and selected results. [Download the v1.0.0 documentation](https://github.com/anadologic/anl_bch_docs/releases/tag/v1.0.0).
 
 [Documentation notice](NOTICE.md) · [AnadoLogic](https://www.anadologic.com/) · [Contact engineering](mailto:info@anadologic.com)

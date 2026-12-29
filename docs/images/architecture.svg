@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1192 604" role="img" aria-labelledby="title desc">
+<title id="title">AnadoLogic BCH sector data path</title>
+<desc id="desc">An encoder transmits data followed by parity. The decoder verifies corrections and reports status after the matching payload.</desc>
+<rect width="1192" height="604" fill="#f5f8fb" rx="18"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+  <text x="46" y="54" fill="#14344f" font-size="27" font-weight="bold">BCH(4264, 4096)</text>
+  <text x="1146" y="52" text-anchor="end" font-size="19" fill="#385973">8-bit AXI4-Stream   ·   Up to 12 corrected bits per sector</text>
+  <g fill="#126575" font-size="16" letter-spacing="2" font-weight="bold">
+    <text x="46" y="96">ENCODE</text>
+    <text x="46" y="317">DECODE</text>
+  </g>
+  <g transform="translate(46 117)">
+    <rect width="191" height="104" rx="11" fill="#ffffff" stroke="#afc6d5" stroke-width="2"/>
+    <text x="95.5" y="43" font-size="21" font-weight="bold" text-anchor="middle" fill="#14344f">Payload</text>
+    <text x="95.5" y="74" font-size="17" text-anchor="middle" fill="#41647e">512 bytes</text>
+  </g>
+  <g transform="translate(290 117)">
+    <rect width="265" height="104" rx="11" fill="#14344f" stroke="#14344f" stroke-width="2"/>
+    <text x="132.5" y="43" font-size="21" font-weight="bold" text-anchor="middle" fill="#ffffff">Systematic encoder</text>
+    <text x="132.5" y="74" font-size="17" text-anchor="middle" fill="#bfedee">MSB-first BCH parity</text>
+  </g>
+  <g transform="translate(608 117)">
+    <rect width="235" height="104" rx="11" fill="#ffffff" stroke="#afc6d5" stroke-width="2"/>
+    <text x="117.5" y="43" font-size="21" font-weight="bold" text-anchor="middle" fill="#14344f">Codeword</text>
+    <text x="117.5" y="74" font-size="17" text-anchor="middle" fill="#41647e">512 + 21 bytes</text>
+  </g>
+  <g transform="translate(896 117)">
+    <rect width="250" height="104" rx="11" fill="#ffffff" stroke="#afc6d5" stroke-width="2"/>
+    <text x="125" y="43" font-size="21" font-weight="bold" text-anchor="middle" fill="#14344f">Controller or link</text>
+    <text x="125" y="74" font-size="17" text-anchor="middle" fill="#41647e">Store or transmit</text>
+  </g>
+  <g transform="translate(896 340)">
+    <rect width="250" height="104" rx="11" fill="#ffffff" stroke="#afc6d5" stroke-width="2"/>
+    <text x="125" y="43" font-size="21" font-weight="bold" text-anchor="middle" fill="#14344f">Received word</text>
+    <text x="125" y="74" font-size="17" text-anchor="middle" fill="#41647e">533 bytes</text>
+  </g>
+  <g transform="translate(608 340)">
+    <rect width="235" height="104" rx="11" fill="#14344f" stroke="#14344f" stroke-width="2"/>
+    <text x="117.5" y="43" font-size="21" font-weight="bold" text-anchor="middle" fill="#ffffff">Syndromes</text>
+    <text x="117.5" y="74" font-size="17" text-anchor="middle" fill="#bfedee">Shared RiBM solver</text>
+  </g>
+  <g transform="translate(290 340)">
+    <rect width="265" height="104" rx="11" fill="#14344f" stroke="#14344f" stroke-width="2"/>
+    <text x="132.5" y="43" font-size="21" font-weight="bold" text-anchor="middle" fill="#ffffff">Chien search</text>
+    <text x="132.5" y="74" font-size="17" text-anchor="middle" fill="#bfedee">1 to 16 lanes</text>
+  </g>
+  <g transform="translate(46 340)">
+    <rect width="191" height="104" rx="11" fill="#ffffff" stroke="#afc6d5" stroke-width="2"/>
+    <text x="95.5" y="43" font-size="21" font-weight="bold" text-anchor="middle" fill="#14344f">Payload</text>
+    <text x="95.5" y="74" font-size="17" text-anchor="middle" fill="#41647e">512 bytes</text>
+  </g>
+  <g fill="none" stroke="#1b7682" stroke-width="3">
+    <path d="M238 169H284"/><path d="M556 169H602"/><path d="M844 169H890"/>
+    <path d="M1021 222V334"/><path d="M895 392H849"/><path d="M607 392H561"/><path d="M289 392H243"/>
+    <path d="M422 445V478"/>
+  </g>
+  <g fill="#1b7682">
+    <path d="M284 169l-14 -7v14Z M602 169l-14 -7v14Z M890 169l-14 -7v14Z"/>
+    <path d="M849 392l14 -7v14Z M561 392l14 -7v14Z M243 392l14 -7v14Z"/>
+    <path d="M1021 334l-7 -14h14Z M422 478l-7 -14h14Z"/>
+  </g>
+  <rect x="46" y="484" width="1100" height="88" rx="12" fill="#def2f1"/>
+  <text x="72" y="519" fill="#124e59" font-size="20" font-weight="bold">Decoder status</text>
+  <text x="72" y="549" fill="#154957" font-size="18">Hold each sector until its ordered result arrives. Accept counts 0–12 and discard payloads flagged as failed.</text>
+</g>
+</svg>

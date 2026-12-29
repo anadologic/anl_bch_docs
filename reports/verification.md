@@ -1,10 +1,10 @@
 # Simulation and FPGA implementation
 
-29 December 2026 · [Overview](../README.md) · [Simulation inventory](questa.csv) · [Hardware plan](validation.md)
+29 December 2026 · [Overview](../README.md) · [Simulation inventory](questa.csv) · [Hardware results](validation.md)
 
 ## QuestaSim 10.7c
 
-**24 simulations passed** on a clean source export. The design compiled as VHDL-93, the testbenches as VHDL-2008. The run checked every completion marker and the simulator error and warning summaries. The independent host checker also validated 48 simulated serial transactions. These are pre-hardware results.
+**24 simulations passed** on a clean source export. The design compiled as VHDL-93, the testbenches as VHDL-2008. The run checked every completion marker and the simulator error and warning summaries. The independent host checker also validated 48 simulated serial transactions. The [physical tests](validation.md) used the same RTL.
 
 | Test | Runs | Coverage |
 | --- | ---: | --- |
@@ -16,7 +16,7 @@
 
 The independent Python model constructs the polynomial over GF(2¹⁴), then performs binary long division. The 68-sector set includes stored MATLAB vectors, zeros, ones, alternating bits, counters and deterministic random data. Error weights zero through twelve cover data, parity, mixed locations and bursts. Directed tests include the sparse-locator pattern at MSB-first offsets 0, 147 and 224 and twelve flips at offsets 0, 37, …, 407. Six selected higher-weight inputs produced the detected-failure result. These six cases cannot establish detection for all patterns beyond the correction radius.
 
-For the board simulation the host compared the signature, command echo, counters, statuses and returned bytes. At 100 clocks per bit the host used nominal timing and bit periods 1.5% shorter and longer. A fourth run at eight clocks per bit exercised the first 4,266 distinct pairs, crossing from first position 0 to first position 1. That run also covered nine single faults, 13 continuous and 39 stalled sectors. It counted 7,247 output cycles with valid asserted and ready low in the stalled test. The full pair sweep and million-sector campaigns are reserved for the board.
+For the board simulation the host compared the signature, command echo, counters, statuses and returned bytes. At 100 clocks per bit the host used nominal timing and bit periods 1.5% shorter and longer. A fourth run at eight clocks per bit exercised the first 4,266 distinct pairs, crossing from first position 0 to first position 1. That run also covered nine single faults, 13 continuous and 39 stalled sectors. It counted 7,247 output cycles with valid asserted and ready low in the stalled test. The [full pair sweep and million-sector tests](validation.md) ran on the FPGA.
 
 ## Vivado 2023.2
 
@@ -35,4 +35,4 @@ Vivado warned that the vectorless power estimate depends on assumed reset activi
 
 Standalone builds omit physical pins and configuration bank properties. Their pin routing and voltage warnings apply to that analysis context. The full board project includes package pins, clock, I/O standards and voltage settings.
 
-An optional 200 MHz standalone trial produced setup slack of +0.089 ns for the encoder, −1.526 ns for the one-lane decoder and −1.856 ns for the ten-lane decoder. **200 MHz is outside the qualified decoder configurations.** At 100 MHz the theoretical byte-interface ceiling is 800 Mb/s before overhead, equivalent to 768.48 Mb/s of payload for uninterrupted codewords. Physical throughput remains unmeasured.
+An optional 200 MHz standalone trial produced setup slack of +0.089 ns for the encoder, −1.526 ns for the one-lane decoder and −1.856 ns for the ten-lane decoder. **200 MHz is outside the qualified decoder configurations.** At 100 MHz the theoretical byte-interface ceiling is 800 Mb/s before overhead, equivalent to 768.48 Mb/s of payload for uninterrupted codewords. The [complete chain sustained 768.47 Mb/s](validation.md) with the output continuously ready.

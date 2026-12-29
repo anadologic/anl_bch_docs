@@ -2,9 +2,11 @@
 
 **Correct up to 12 bit errors per 512-byte sector in FPGA logic.** The encoder appends 21 bytes of parity. The decoder returns the payload and an ordered correction result for each sector.
 
-`anl_bch` · Engineering preview · Physical validation pending
+`anl_bch` · Nexys A7-100T hardware validation passed · 100 MHz
 
-[Integration and bit order](docs/integration.md) · [Simulation and timing](reports/verification.md) · [Nexys A7 validation plan](reports/validation.md)
+[Integration and bit order](docs/integration.md) · [Simulation and timing](reports/verification.md) · [Nexys A7 measurements](reports/validation.md)
+
+The encoder and ten-lane decoder together sustained **768.47 Mb/s of payload** over one million sectors at 100 MHz. A second million-sector test with downstream stalls sustained **590.63 Mb/s**. Both runs completed without byte or status mismatches. [See the FPGA counters and test conditions](reports/validation.md).
 
 ![BCH encoder and decoder data paths](docs/images/architecture.svg)
 
@@ -21,7 +23,7 @@ The correction limit applies to the complete codeword, including parity. Buffer 
 
 ## Engineering evidence
 
-The [Questa test inventory](reports/questa.csv) records the checked configurations. The [implementation report](reports/verification.md) distinguishes timing on the standalone cores from timing on the complete Nexys A7 example. A successful FPGA build does not establish physical operation or sustained throughput.
+The [Questa test inventory](reports/questa.csv) records the checked configurations. The [implementation report](reports/verification.md) distinguishes timing on the standalone cores from timing on the complete Nexys A7 example. The [hardware results](reports/nexys_a7.csv) cover the ten-lane decoder on the Nexys A7-100T.
 
 Commercial deliveries include RTL, verification sources, the independent reference, build scripts and a Nexys A7 example. This repository contains the public documentation and selected results.
 

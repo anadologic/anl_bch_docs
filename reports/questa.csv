@@ -19,6 +19,9 @@ decoder14,codec mode=1 lanes=14 frames=68 status=68,663955,ns,PASS
 decoder15,codec mode=1 lanes=15 frames=68 status=68,663955,ns,PASS
 decoder16,codec mode=1 lanes=16 frames=68 status=68,663955,ns,PASS
 continuous,codec mode=2 lanes=10 frames=136 status=136,814715,ns,PASS
+solver,codec mode=1 lanes=10 frames=94 status=94,841015,ns,PASS
+reset_encoder,codec mode=0 lanes=1 frames=4 status=0 resets=128,13805265,ns,PASS
+reset_decoder,codec mode=1 lanes=3 frames=4 status=4 resets=128,20819825,ns,PASS
 board,Nexys UART and self-test,29396975,ns,PASS
 j6_nominal,Nexys UART and self-test,73059735,ns,PASS
 j6_short,Nexys UART and self-test,72724292500,ps,PASS

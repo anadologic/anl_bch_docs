@@ -1,5 +1,14 @@
 # AnadoLogic BCH Encoder/Decoder release notes
 
+## 1.0.1 · 30 December 2026
+
+The RTL, constraints and Nexys A7 example are identical to 1.0.0. Existing designs need no change.
+
+- **Verification.** Three new simulations bring the regression to 27. One runs 94 error patterns that take rare paths through the decoder's key-equation solver. The other two reset a busy encoder and a busy decoder 128 times each, at different points, and check that no old data or status returns. The RTL passed all three without changes. See the [verification report](reports/verification.md#injected-rtl-faults).
+- **Vivado XSim.** The complete regression also runs in Vivado XSim 2023.2, with the same completion times as QuestaSim.
+- **Vivado IP Catalog.** The encoder and decoder are supplied as packaged IPs with AXI4-Stream, clock and reset interfaces. See the [routed results for nine families](reports/verification.md#ip-catalog-packages).
+- **License.** Individuals and organizations can purchase the IP and use it with no limit on projects, products, units, sites or locations. Redistribution, resale and sharing are prohibited. The complete license is published with the public documentation so it can be read before purchase.
+
 ## 1.0.0 · 29 December 2026
 
 The first commercial release provides separate VHDL-93 encoder and decoder entities for 512-byte sectors. The encoder appends 21 parity bytes. The decoder corrects up to twelve errors across the complete 533-byte word. The [datasheet](docs/anl_bch_datasheet.pdf) and [integration guide](docs/integration.md) describe the bit order, handshakes and status interface.

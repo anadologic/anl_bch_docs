@@ -34,6 +34,12 @@ The VHDL-93 entities are `bch_encoder` and `bch_decoder`. Both use one rising-ed
 
 A transfer occurs on a rising edge with valid and ready high. Assert last on the **512th** accepted encoder input byte or the **533rd** decoder input byte. Last is ignored when there is no transfer. The two input banks admit complete sectors before processing. A malformed sector produces no output or decoder status. A missing last followed by silence needs a terminating transfer with last or a reset. Keep accepting older in-flight results during recovery.
 
+## Vivado IP Catalog
+
+The customer package includes both entities in its `ip/` folder as `anadologic.com:ip:anl_bch_encoder:1.0` and `anadologic.com:ip:anl_bch_decoder:1.0`. Add that folder as an IP repository in Vivado. The streams appear as the AXI4-Stream interfaces `s_axi_data` and `m_axi_data`, both on `clk` with the active-low reset `arst_n`. The reset is synchronous, so drive it from a Processor System Reset block or other logic on the same clock.
+
+The decoder dialog sets the number of Chien search lanes from 1 through 16. The event and status outputs are plain ports. Each stream byte carries TLAST and no TKEEP. Between AMD stream blocks set TDATA to one byte and enable TLAST.
+
 ## Decoder scheduling and status
 
 `g_NOF_CHIEN_CORE` is a synthesis-time integer from 1 through 16, default 10. A shared syndrome calculator and RiBM solver feed round-robin Chien searches. Each lane owns its data memory and a 512-byte output FIFO. The next sector assigned to a busy lane waits until its predecessor retires. Reducing the lane count saves logic and memory and can increase input backpressure.

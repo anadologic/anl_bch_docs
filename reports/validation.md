@@ -1,8 +1,10 @@
 # Nexys A7 hardware validation
 
-29 December 2026 · [Overview](../README.md) · [Measured counters](nexys_a7.csv) · [Simulation and timing](verification.md)
+29 December 2026, version 1.0.0 · [Overview](../README.md) · [Measured counters](nexys_a7.csv) · [Simulation and timing](verification.md)
 
 **Passed on the Digilent Nexys A7-100T at 100 MHz.** The FPGA completed both million-sector tests with zero payload mismatches and zero incorrect decoder statuses. Two full runs returned identical cycle counts, fault counts and final codewords for all four autonomous tests. The totals below include one full run and one additional PC-generated test set. They exclude repeated runs and short preliminary tests.
+
+Version 1.0.1 leaves the RTL, constraints and board design of 1.0.0 unchanged, so these results apply to both. The board tests were not repeated for 1.0.1.
 
 ## Throughput on the FPGA
 
